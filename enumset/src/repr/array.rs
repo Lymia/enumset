@@ -258,6 +258,10 @@ pub struct ArrayIter<const N: usize> {
 
 impl<const N: usize> ArrayIter<N> {
     fn new(array: ArrayRepr<N>) -> Self {
+        // safe code can cause UB if it uses internal modules, unfortunately
+        if const { N == 0 } {
+            panic!();
+        }
         let mut new = [PrimitiveIter(0); N];
         for i in 0..N {
             new[i] = PrimitiveIter(array.0[i])
